@@ -16,4 +16,4 @@
 ## Branch 관리
 ### 1. dev: 개발 관리
 ### 2. feature: 기능 업데이트
-### 3. feature -> dev merge하려면 PR 있어야함?
+### 3. feature -> dev merge하려면 PR 있어야함

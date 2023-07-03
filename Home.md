@@ -16,3 +16,42 @@
 1. dev: 개발 관리
 2. feature: 기능 업데이트
 3. feature -> dev merge하려면 PR 있어야함
+
+
+
+## 그래프QL CRUD API
+```mutation{
+	createArticle(createArticleDTO: {title: "new article", content: "hello world!"}){
+    articleID
+    title
+    content
+    createdAt
+    updatedAt
+  }
+}
+
+
+query{
+  getArticle(articleID: "ID값 넣기"){
+		articleID
+    title
+    content
+  }
+}
+
+query{
+  getArticles{
+		articleID
+    title
+    content
+  }
+}
+
+mutation{
+	deleteArticle(articleID: "ID값 넣기")
+}
+
+mutation{
+	updateArticle(articleID: "ID값 넣기", updateArticleDTO: {title: "title", content: "content"})
+}
+```

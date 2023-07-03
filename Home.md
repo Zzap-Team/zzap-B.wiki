@@ -20,8 +20,9 @@
 
 
 ## 그래프QL CRUD API
-```mutation{
-	createArticle(createArticleDTO: {title: "new article", content: "hello world!"}){
+```
+mutation{
+  createArticle(createArticleDTO: {title: "new article", content: "hello world!"}){
     articleID
     title
     content

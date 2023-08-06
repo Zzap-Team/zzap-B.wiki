@@ -269,5 +269,95 @@ mutation signinWithGithub($code: String!){
 | BAD_REQUEST       | class-validator error  | 이메일, 패스워드 포맷과 안맞는 경우                |
 
 
+# 스키마
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""article"""
+type Article {
+  articleID: ID!
+  title: String!
+  content: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  author: User!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""user"""
+type User {
+  uid: String!
+  email: String!
+  name: String!
+  createdAt: DateTime!
+  articles: [Article!]!
+}
+
+type PaginatedArticles {
+  arts: [Article!]!
+  cursor: String
+}
+
+"""tokenInfo"""
+type TokenInfo {
+  token: String!
+  httpOnly: Boolean!
+  maxAge: Float!
+}
+
+type Tokens {
+  accessToken: TokenInfo!
+  refreshToken: TokenInfo!
+}
+
+type Query {
+  users: [User!]!
+  user(uid: String!): User!
+  me: User!
+  articles: PaginatedArticles!
+  article(articleID: String!): Article!
+}
+
+type Mutation {
+  createUser(createUserDTO: CreateUserDTO!): User!
+  deleteUser: Boolean!
+  createArticle(createArticleDTO: CreateArticleDTO!): Article!
+  updateArticle(updateArticleDTO: UpdateArticleDTO!, articleID: String!): Boolean!
+  deleteArticle(articleID: String!): Boolean!
+  signin(signInDTO: SignInDTO!): Tokens!
+  signout: TokenInfo!
+  refreshToken: TokenInfo!
+  signinWithGithub(oauthSigninDTO: OauthSigninDTO!): Tokens!
+}
+
+input CreateUserDTO {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input CreateArticleDTO {
+  title: String!
+  content: String
+}
+
+input UpdateArticleDTO {
+  title: String!
+  content: String
+}
+
+input SignInDTO {
+  email: String!
+  password: String!
+}
+
+input OauthSigninDTO {
+  code: String!
+}
 
 

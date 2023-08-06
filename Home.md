@@ -280,6 +280,7 @@ type Article {
   articleID: ID!
   title: String!
   content: String
+  description: String
   createdAt: DateTime!
   updatedAt: DateTime!
   author: User!
@@ -305,15 +306,9 @@ type PaginatedArticles {
 }
 
 """tokenInfo"""
-type TokenInfo {
+type SigninInfo{
+  user: User!
   token: String!
-  httpOnly: Boolean!
-  maxAge: Float!
-}
-
-type Tokens {
-  accessToken: TokenInfo!
-  refreshToken: TokenInfo!
 }
 
 type Query {
@@ -328,12 +323,12 @@ type Mutation {
   createUser(createUserDTO: CreateUserDTO!): User!
   deleteUser: Boolean!
   createArticle(createArticleDTO: CreateArticleDTO!): Article!
-  updateArticle(updateArticleDTO: UpdateArticleDTO!, articleID: String!): Boolean!
+  updateArticle(updateArticleDTO: UpdateArticleDTO!, articleID: String!): Article!
   deleteArticle(articleID: String!): Boolean!
-  signin(signInDTO: SignInDTO!): Tokens!
-  signout: TokenInfo!
-  refreshToken: TokenInfo!
-  signinWithGithub(oauthSigninDTO: OauthSigninDTO!): Tokens!
+  signin(signInDTO: SignInDTO!): SigninInfo!
+  signout: Boolean!
+  getAccessToken: String!
+  signinWithGithub(oauthSigninDTO: OauthSigninDTO!): SigninInfo!
 }
 
 input CreateUserDTO {
@@ -345,14 +340,16 @@ input CreateUserDTO {
 input CreateArticleDTO {
   title: String!
   content: String
+  description: String
 }
 
 input UpdateArticleDTO {
   title: String!
   content: String
+  description: String
 }
 
-input SignInDTO {
+input SigninDTO {
   email: String!
   password: String!
 }

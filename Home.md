@@ -271,9 +271,9 @@ mutation signinWithGithub($code: String!){
 
 # 스키마
 ```
-------------------------------------------------------
-THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
- ------------------------------------------------------
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
 
 """article"""
 type Article {
@@ -292,10 +292,8 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 """user"""
-
-
 type User {
-  uid: Number!
+  uid: ID!
   email: String!
   name: String!
   createdAt: DateTime!
@@ -303,29 +301,28 @@ type User {
 }
 
 type PaginatedArticles {
-  arts: [Article!]!
-  cursor: String
+  articles: [Article!]!
+  cursor: Float
 }
 
-"""tokenInfo"""
-type SigninInfo{
+type SigninInfo {
+  accessToken: String!
   user: User!
-  token: String!
 }
 
 type Query {
   users: [User!]!
-  user(uid: String!): User!
+  user(uid: Float!): User!
   me: User!
-  articles: PaginatedArticles!
-  article(articleID: String!): Article!
+  articles(limit: Float = 6, cursor: Float = 0): PaginatedArticles!
+  article(articleID: Float!): Article!
 }
 
 type Mutation {
   createUser(createUserDTO: CreateUserDTO!): User!
   deleteUser: Boolean!
   createArticle(createArticleDTO: CreateArticleDTO!): Article!
-  updateArticle(updateArticleDTO: UpdateArticleDTO!, articleID: String!): Article!
+  updateArticle(updateArticleDTO: UpdateArticleDTO!, articleID: Float!): Article!
   deleteArticle(articleID: String!): Boolean!
   signin(signInDTO: SignInDTO!): SigninInfo!
   signout: Boolean!
@@ -351,7 +348,7 @@ input UpdateArticleDTO {
   description: String
 }
 
-input SigninDTO {
+input SignInDTO {
   email: String!
   password: String!
 }

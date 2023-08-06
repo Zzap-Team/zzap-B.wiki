@@ -270,9 +270,10 @@ mutation signinWithGithub($code: String!){
 
 
 # 스키마
-# ------------------------------------------------------
-# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
-# ------------------------------------------------------
+```
+------------------------------------------------------
+THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+ ------------------------------------------------------
 
 """article"""
 type Article {
@@ -359,5 +360,5 @@ input SignInDTO {
 input OauthSigninDTO {
   code: String!
 }
-
+```
 

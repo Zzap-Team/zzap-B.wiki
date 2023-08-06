@@ -292,8 +292,10 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 """user"""
+
+
 type User {
-  uid: String!
+  uid: Number!
   email: String!
   name: String!
   createdAt: DateTime!

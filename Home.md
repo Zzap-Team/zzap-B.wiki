@@ -257,6 +257,8 @@ mutation signinWithGithub($code: String!){
 ```
 
 ### ERROR CODE
+기본적으로 Apollo Server의 [Built-in Error Code](https://www.apollographql.com/docs/apollo-server/data/errors/#built-in-error-codes)를 사용합니다.
+아래는 추가적으로 정의한 Error Code입니다.
 
 | CODE              | 설명                   | 예시                                               |
 | ----------------- | ---------------------- | -------------------------------------------------- |
@@ -267,6 +269,8 @@ mutation signinWithGithub($code: String!){
 | UNAUTHORIZED      | 인가실패               | 로그인이 필요한 기능                               |
 | UNAUTHENTICATED   | 인증실패               | 로그인, refreshtoken 재발급                        |
 | BAD_REQUEST       | class-validator error  | 이메일, 패스워드 포맷과 안맞는 경우                |
+| NOT_FOUND  | 요청한 데이터가 없는 경우  | email로 유저를 찾는 요청에서 해당하는 유저가 없는 경우                |
+| UNKNOWN_ERROR| 원인을 알 수 없는 에러  | 내부 에러코드에 등록되지 않은 에러에 해당. 해당 에러 발생 시 확인 필요.          |
 
 
 # 스키마
